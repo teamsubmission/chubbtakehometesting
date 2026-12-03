@@ -1,0 +1,11 @@
+ID,Type,Scenario,Test Data,Expected Result,Status
+UI-001,Positive,Open claims landing page,Valid QA URL,Claims page heading and form visible,Not run
+UI-002,Positive,Submit valid claim,Valid synthetic claimant details,Claim accepted and confirmation shown,Not run
+UI-003,Negative,Submit empty form,All fields empty,Required-field messages shown; no claim created,Not run
+UI-004,Negative,Invalid email,not-an-email,Email validation shown,Not run
+UI-005,Negative,Negative amount,-1,Amount validation shown; submission blocked,Not run
+UI-006,Negative,Overlength reference,256 character reference,Input constrained or validation shown,Not run
+API-001,Positive,Retrieve claims,GET /api/claims,Contract-defined success status and schema,Not run
+API-002,Negative,Empty create body,{},400/422 validation response per contract,Not run
+API-003,Negative,Invalid create fields,Invalid email and negative amount,Validation response per contract,Not run
+API-004,Negative,Missing required field,Payload omits a required field,Validation response per contract,Not run
